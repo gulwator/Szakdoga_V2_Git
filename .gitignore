@@ -9,7 +9,9 @@ backend/.vscode/settings.json
 
 .vscode/
 out.sql
-*.md
+utasitas.md
+Tóth Gergő Szakdolgozat.md
+/frontend/camp-manager/HEADER_TODO.md
 
 /frontend/camp-manager/test-results/
 /frontend/camp-manager/playwright-report/

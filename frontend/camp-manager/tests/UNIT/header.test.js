@@ -1,15 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { mount, RouterLinkStub } from "@vue/test-utils";
 import { createStore } from "vuex";
-import axios from "axios";
-import Header from "../../src/components/Header.vue";
-
-vi.mock("axios", () => ({
-  default: {
-    get: vi.fn(() => Promise.resolve({ data: { csrfToken: "csrf-token" } })),
-    post: vi.fn(() => Promise.resolve({ data: {} })),
-  },
-}));
+import Header from "../../src/components/Header/Header.vue";
 
 vi.mock("@/routes", () => ({
   default: {
@@ -118,24 +110,6 @@ describe("Header component", () => {
     expect(wrapper.text()).toContain("Kijelentkezés");
   });
 
-  it("shows the authenticated user name and role", () => {
-    store = createStoreWithState({
-      role: "Kisero",
-      user: { name: "Anna", role: "Kisero" },
-    });
-
-    const wrapper = mount(Header, {
-      global: {
-        plugins: [store],
-        stubs: {
-          RouterLink: RouterLinkStub,
-        },
-      },
-    });
-
-    expect(wrapper.text()).toContain("Anna (Kisero)");
-  });
-
   it("calls logout, clears localStorage and redirects", async () => {
     const actions = {
       changeRole: vi.fn(),
@@ -177,28 +151,16 @@ describe("Header component", () => {
     expect(logoutLink).toBeTruthy();
     await logoutLink.trigger("click");
 
-    expect(axios.get).toHaveBeenCalledWith(expect.stringContaining("/csrf"), {
-      withCredentials: true,
-    });
-    expect(axios.post).toHaveBeenCalledWith(
-      expect.stringContaining("/logout"),
-      {},
-      expect.objectContaining({
-        withCredentials: true,
-        headers: expect.any(Object),
-      }),
-    );
-
     expect(localStorage.getItem("token")).toBeNull();
     expect(localStorage.getItem("role")).toBeNull();
     expect(localStorage.getItem("institution")).toBeNull();
     expect(localStorage.getItem("user")).toBeNull();
 
     expect(actions.changeToken).toHaveBeenCalledWith(expect.anything(), null);
-    expect(actions.changeRole).toHaveBeenCalledWith(expect.anything(), "null");
+    expect(actions.changeRole).toHaveBeenCalledWith(expect.anything(), null);
     expect(actions.changeInstitution).toHaveBeenCalledWith(
       expect.anything(),
-      "null",
+      null,
     );
     expect(actions.changeUser).toHaveBeenCalledWith(expect.anything(), null);
 

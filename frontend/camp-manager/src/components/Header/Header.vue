@@ -44,9 +44,11 @@ const logout = () => {
   localStorage.removeItem("token");
   localStorage.removeItem("role");
   localStorage.removeItem("institution");
-  store.dispatch("changeToken", "null");
-  store.dispatch("changeRole", "null");
-  store.dispatch("changeInstitution", "null");
+  localStorage.removeItem("user");
+  store.dispatch("changeToken", null);
+  store.dispatch("changeRole", null);
+  store.dispatch("changeInstitution", null);
+  store.dispatch("changeUser", null);
   router.push("/");
 };
 </script>

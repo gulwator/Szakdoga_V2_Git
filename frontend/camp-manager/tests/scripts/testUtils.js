@@ -11,10 +11,7 @@ const sqlite3 = require(
 
 export async function reset() {
   const dbPath = path.resolve(__dirname, "../test.db");
-  const sqlPath = path.resolve(
-    __dirname,
-    "create_minimal_data.sql",
-  );
+  const sqlPath = path.resolve(__dirname, "create_minimal_data.sql");
 
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
   const sql = fs.readFileSync(sqlPath, "utf8");
@@ -39,7 +36,7 @@ export async function login(page, email, password) {
   await page.fill('input[data-testid="password-input"]', password);
   await page.click('button[data-testid="login-sbmt"]');
   if (email.includes("staff")) {
-    await page.waitForURL("**/all-programs");
+    await page.waitForURL("**/schedule");
   } else {
     await page.waitForURL("**/child-list");
   }

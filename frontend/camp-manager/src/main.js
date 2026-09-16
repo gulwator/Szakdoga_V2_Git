@@ -37,7 +37,7 @@ axios.interceptors.request.use(
     const csrfToken = store.state.csrfToken;
     if (
       token &&
-      token !== "null" &&
+      token !== null &&
       config.headers &&
       !config.url?.includes("/login") &&
       !config.url?.includes("/refresh") &&
@@ -86,8 +86,8 @@ axios.interceptors.response.use(
       } catch (refreshError) {
         store.dispatch("changeToken", null);
         store.dispatch("changeCsrfToken", null);
-        store.dispatch("changeRole", "null");
-        store.dispatch("changeInstitution", "null");
+        store.dispatch("changeRole", null);
+        store.dispatch("changeInstitution", null);
         store.dispatch("changeUser", null);
         return Promise.reject(refreshError);
       }
@@ -104,21 +104,29 @@ const storedRole = localStorage.getItem("role");
 const storedInstitution = localStorage.getItem("institution");
 const storedUser = localStorage.getItem("user");
 
-if (storedToken) store.dispatch("changeToken", storedToken);
-if (storedRole) store.dispatch("changeRole", storedRole);
-if (storedInstitution) store.dispatch("changeInstitution", storedInstitution);
+if (storedToken && storedToken !== "null") {
+  store.dispatch("changeToken", storedToken);
+}
+if (storedRole && storedRole !== "null") {
+  store.dispatch("changeRole", storedRole);
+}
+if (storedInstitution && storedInstitution !== "null") {
+  store.dispatch("changeInstitution", storedInstitution);
+}
 if (storedUser) store.dispatch("changeUser", JSON.parse(storedUser));
 
 const clearAuthState = () => {
   store.dispatch("changeToken", null);
   store.dispatch("changeCsrfToken", null);
-  store.dispatch("changeRole", "null");
-  store.dispatch("changeInstitution", "null");
+  store.dispatch("changeRole", null);
+  store.dispatch("changeInstitution", null);
   store.dispatch("changeUser", null);
 };
 
 const hasStoredSession = Boolean(
-  storedToken || (storedRole && storedRole !== "null") || storedUser,
+  (storedToken && storedToken !== "null") ||
+  (storedRole && storedRole !== "null") ||
+  storedUser,
 );
 
 app.mount("#app");

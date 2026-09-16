@@ -120,7 +120,7 @@
 
         <!-- JOBB OLDAL -->
         <ul class="navbar-nav ms-auto">
-          <template v-if="role !== 'null' && user">
+          <template v-if="role !== null && user">
             <li class="nav-item me-3">
               <span class="navbar-text text-light">
                 {{ user.name }} ({{ user.role }})
@@ -128,7 +128,7 @@
             </li>
           </template>
 
-          <template v-if="role === 'null'">
+          <template v-if="role === null">
             <li class="nav-item">
               <router-link class="nav-link" to="/registration"
                 >Regisztráció</router-link
@@ -141,7 +141,7 @@
             </li>
           </template>
 
-          <template v-else-if="role !== 'null'">
+          <template v-else-if="role !== null">
             <li class="nav-item">
               <router-link class="nav-link" @click.prevent="logout" to="/"
                 >Kijelentkezés</router-link
@@ -205,8 +205,8 @@ const logout = async () => {
   localStorage.removeItem("institution");
   localStorage.removeItem("user");
   store.dispatch("changeToken", null);
-  store.dispatch("changeRole", "null");
-  store.dispatch("changeInstitution", "null");
+  store.dispatch("changeRole", null);
+  store.dispatch("changeInstitution", null);
   store.dispatch("changeUser", null);
   await router.push("/");
 };

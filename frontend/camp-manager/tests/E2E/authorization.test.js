@@ -7,7 +7,7 @@ test.beforeEach(async () => {
 
 test("bejelentkezés staff userrel", async ({ page }) => {
   await login(page, "taboroztato@staff.com", "test");
-  await expect(page).toHaveURL("http://localhost:5173/all-programs");
+  await expect(page).toHaveURL("http://localhost:5173/schedule");
 });
 
 test("bejelentkezés teacher userrel", async ({ page }) => {

@@ -1,5 +1,5 @@
 <template>
-  <div v-if="store.state.role != 'null'" class="container">
+  <div v-if="store.state.role !== null" class="container">
     <table class="table table-hover">
       <thead>
         <tr>
